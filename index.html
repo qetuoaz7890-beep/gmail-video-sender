@@ -148,7 +148,7 @@
 'use strict';
 const $=id=>document.getElementById(id),MB=1024*1024,MAX=19*MB,MIN_VIDEO_BYTES=8192,BATCH_THRESHOLD=1024*MB,GMAIL_SCOPE='https://www.googleapis.com/auth/gmail.send';
 const GOOGLE_CLIENT_ID='612458875877-1ollgc131numte9m68512cotu26b2qri.apps.googleusercontent.com';
-const BUILD_TAG='2026-12-01-v10.19-pause-1.8gb.1';
+const BUILD_TAG='2026-12-01-v10.19-android-validation-isolation.1';
 $('buildInfo').textContent='載入版本：'+BUILD_TAG;
 const AUTH_REFRESH_AFTER_MS=50*60*1000;
 // Native MP4 sample-table remux: no FFmpeg, no codec changes, bounded file ranges.
@@ -1009,6 +1009,7 @@ async function cleanupOrphanStagedSources(all=false){
     if(!all&&m&&Date.now()-Number(m[1])<24*3600*1000)continue;
     try{await root.removeEntry(name);count++;}catch(e){log('暫存清理失敗：'+errorMessage(e));}
   }
+  count+=await cleanupAndroidValidationStages(all);
   return count;
 }
 function applyRecoveryToGroup(plan,newItems,batchStart){
@@ -1213,7 +1214,7 @@ function validateContainerBytes(data,ext,{allowOversize=false,prefixOnly=false}=
       throw Error('WebM/MKV 缺少有效的 EBML 檔頭');
   }
 }
-async function validateSegment(engine,path,expectedMaxSeconds){
+async function validateSegment(engine,path,expectedMaxSeconds,{lowMemory=false}={}){
   let seenVideo=false,seenDuration=0,decodedFrames=0;
   const observer=({message})=>{
     const line=String(message);
@@ -1226,7 +1227,8 @@ async function validateSegment(engine,path,expectedMaxSeconds){
   engine.on('log',observer);
   try{
     // Decode one real frame, not merely a container header or empty stream copy.
-    const rc=await engine.exec(['-hide_banner','-nostdin','-loglevel','info','-stats','-i',path,
+    const rc=await engine.exec(['-hide_banner','-nostdin','-loglevel','info','-stats',
+      ...(lowMemory?['-threads','1','-filter_threads','1']:[]),'-i',path,
       '-map','0:v:0','-frames:v','1','-an','-f','null','-']);
     if(rc!==0||!seenVideo||!(seenDuration>0.05)||decodedFrames<1)
       throw Error('片段沒有可解碼的影格或有效時長，禁止寄送');
@@ -1541,6 +1543,164 @@ async function validateDirectBlob(blob,ext){
     throw Error('原始影片未通過有效性檢驗，禁止寄送：'+errorMessage(e));
   }finally{if(engine){try{await engine.deleteFile(path)}catch(_){}}}
 }
+// Android ordinary-flow validation isolates decoder memory from the full split FS.
+// This changes validation resource lifetime only: the original one-pass split,
+// copy repair commands, audio maps, attachment ordering and size ceiling stay intact.
+const ANDROID_VERIFY_STAGE='bulk_sender_android_verify_v1';
+const ANDROID_VERIFY_GROUP_COUNT=3,ANDROID_VERIFY_GROUP_BYTES=48*MB;
+const activeAndroidVerifyStages=new Set();
+async function cleanupAndroidValidationStages(all=false){
+  if(!navigator.storage?.getDirectory)return 0;
+  let count=0;
+  try{
+    const root=await navigator.storage.getDirectory();
+    const dir=await root.getDirectoryHandle(ANDROID_VERIFY_STAGE);
+    for await(const [name,handle] of dir.entries()){
+      const match=/^task_(\d+)_/.exec(name);
+      if(handle.kind!=='directory'||!match||activeAndroidVerifyStages.has(name))continue;
+      if(!all&&Date.now()-Number(match[1])<=24*3600*1000)continue;
+      try{await dir.removeEntry(name,{recursive:true});count++}catch(e){log('驗證暫存清理失敗：'+errorMessage(e));}
+    }
+  }catch(e){if(e?.name!=='NotFoundError')log('驗證暫存掃描未完成：'+errorMessage(e));}
+  return count;
+}
+async function validateAndroidSplitParts({engine:splitEngine,paths,outExt,mime,seconds,sourceSize,retireOriginal,onPhase}){
+  let stageRoot=null,stage=null,stageName='';
+  let activeEngine=null,activeDir='',activeCount=0,activeBytes=0,groupSerial=0;
+  let repaired=0,largest=0;const result=[];
+  const memoryFault=e=>/memory access out of bounds|out of memory|RuntimeError|abort\(/i.test(errorMessage(e));
+  const closeGroup=async(reason,corrupt=false)=>{
+    const old=activeEngine;if(!old)return;
+    activeEngine=null;
+    if(!corrupt){try{await old.deleteDir(activeDir)}catch(e){log('Android 驗證核心釋放前的暫存清理：'+errorMessage(e));}}
+    if(ffmpeg?.engine===old)resetFFmpeg(reason);
+    activeDir='';activeCount=0;activeBytes=0;
+  };
+  try{
+    if(!navigator.storage?.getDirectory)throw Error('Android 低記憶體檢驗需要本機 OPFS 暫存；請確認瀏覽器暫存權限');
+    const root=await navigator.storage.getDirectory();
+    stageRoot=await root.getDirectoryHandle(ANDROID_VERIFY_STAGE,{create:true});
+    // Reclaim only our own abandoned >24h directories before checking quota.
+    await cleanupAndroidValidationStages(false);
+    if(navigator.storage.estimate){
+      let estimate;
+      try{estimate=await navigator.storage.estimate()}catch(e){log('Android 驗證暫存配額無法查詢：'+errorMessage(e));}
+      const free=Number(estimate?.quota)-Number(estimate?.usage);
+      if(Number.isFinite(free)&&free<sourceSize+64*MB)
+        throw Error('Android 驗證暫存配額不足：需額外約 '+Math.ceil((sourceSize+64*MB)/MB)+'MiB；瀏覽器剩餘約 '+Math.max(0,Math.floor(free/MB))+'MiB。請清出空間後重試；不會寄出未驗證附件');
+    }
+    stageName='task_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+    activeAndroidVerifyStages.add(stageName);
+    stage=await stageRoot.getDirectoryHandle(stageName,{create:true});
+    const staged=[];
+    for(let i=0;i<paths.length;i++){
+      checkStop();onPhase('Android 驗證暫存 '+(i+1)+'/'+paths.length);
+      let bytes=null,writable=null;
+      const name='part_'+String(i+1).padStart(6,'0')+'.'+outExt;
+      try{
+        bytes=await splitEngine.readFile(paths[i]);
+        validateContainerBytes(bytes,outExt,{allowOversize:true});
+        const size=bytes.byteLength;
+        const handle=await stage.getFileHandle(name,{create:true});
+        writable=await handle.createWritable();
+        for(let offset=0;offset<size;offset+=4*MB){checkStop();await writable.write(bytes.subarray(offset,Math.min(size,offset+4*MB)));}
+        await writable.close();writable=null;
+        const snapshot=await handle.getFile();
+        if(snapshot.size!==size)throw Error('Android 驗證暫存片段容量不一致：'+name);
+        staged.push({name,size,handle});
+        // Delete only after a complete, readable on-disk snapshot exists.
+        bytes=null;await splitEngine.deleteFile(paths[i]);
+      }finally{
+        bytes=null;
+        if(writable)try{await writable.abort()}catch(_){}
+      }
+    }
+    checkStop();await retireOriginal();
+    log('【Android 隔離驗證】'+staged.length+' 個初始片段已存本機並釋放原分割核心；每核心最多 '+ANDROID_VERIFY_GROUP_COUNT+' 個初始片段／目標 '+(ANDROID_VERIFY_GROUP_BYTES/MB)+'MiB；保留逐段解碼與局部重切');
+    for(let index=0;index<staged.length;index++){
+      checkStop();const entry=staged[index];
+      if(activeEngine&&(activeCount>=ANDROID_VERIFY_GROUP_COUNT||activeBytes+entry.size>ANDROID_VERIFY_GROUP_BYTES))
+        await closeGroup('Android 驗證小組完成，釋放累積的解碼記憶體');
+      if(!activeEngine){
+        ({engine:activeEngine}=await loadFFmpeg());checkStop();
+        activeDir='/android_verify_'+(++groupSerial);await activeEngine.createDir(activeDir);
+      }
+      const engine=activeEngine,inputDir=activeDir+'/input_'+index;
+      const path=inputDir+'/source.'+outExt;
+      let mounted=false,corrupt=false;
+      onPhase('Android 檢查片段 '+(index+1)+'/'+staged.length);
+      try{
+        await engine.createDir(inputDir);
+        const snapshot=await entry.handle.getFile();
+        if(snapshot.size!==entry.size)throw Error('Android 驗證暫存已變更：'+entry.name);
+        mounted=await engine.mount('WORKERFS',{blobs:[{name:'source.'+outExt,data:snapshot}]},inputDir);
+        if(!mounted)throw Error('無法唯讀掛載 Android 驗證片段；已停止，避免複製大型檔案至核心');
+        const collect=async(part,level=0,rootPart=false)=>{
+          checkStop();let bytes=null,size=0;
+          onPhase('Android 檢查片段 '+(index+1)+'/'+staged.length+'（局部第 '+level+' 層）');
+          try{
+            bytes=await engine.readFile(part);size=bytes.byteLength;
+            validateContainerBytes(bytes,outExt,{allowOversize:true});
+            if(size<=MAX){
+              await validateSegment(engine,part,Math.max(seconds*3,15),{lowMemory:true});checkStop();
+              const blob=new Blob([bytes],{type:mime});
+              if(blob.size!==size)throw Error('Android 驗證附件容量不一致');
+              largest=Math.max(largest,size);
+              result.push({name:'part_'+(result.length+1)+'.'+outExt,blob,state:'ready',validated:true});
+              bytes=null;
+              if(!rootPart)await engine.deleteFile(part);
+              if(result.length%8===0)await sleep(0);
+              return;
+            }
+          }finally{bytes=null;}
+          if(level>=3)throw Error('片段 '+(size/MB).toFixed(2)+'MiB 超標，局部分割已達安全重試上限；原始影片不會重新分割');
+          repaired++;
+          log('【Android 局部重切】初始片段 '+(index+1)+'/'+staged.length+'，第 '+level+' 層，'+(size/MB).toFixed(2)+'MiB；先釋放父片段讀取副本，再處理子片段');
+          const fragmentSeconds=Math.max(0.15,seconds*Math.pow(0.4,level+1)*Math.min(1,16*MB/size));
+          const subDir=activeDir+'/fix_'+level+'_'+repaired;
+          await engine.createDir(subDir);
+          try{
+            const code=await engine.exec(['-hide_banner','-i',part,'-map','0:V:0','-map','0:a?','-c','copy',
+              '-f','segment','-reference_stream','v:0','-segment_time',fragmentSeconds.toFixed(3),
+              '-reset_timestamps','1','-y',subDir+'/part_%06d.'+outExt]);
+            if(code!==0)throw Error('局部分割失敗，原影片未重新處理');
+            const children=(await engine.listDir(subDir)).filter(e=>!e.isDir&&e.name.startsWith('part_')).map(e=>subDir+'/'+e.name).sort();
+            if(children.length<2)throw Error('片段內沒有足夠的關鍵影格，無法安全地直接切成 19MiB 以下；已停止以避免畫面損壞');
+            for(const child of children)await collect(child,level+1,false);
+            if(!rootPart)await engine.deleteFile(part);
+          }catch(e){if(memoryFault(e))corrupt=true;throw e;}
+          finally{
+            if(!corrupt){try{for(const child of await engine.listDir(subDir))if(!child.isDir)await engine.deleteFile(subDir+'/'+child.name);await engine.deleteDir(subDir);}catch(e){log('Android 局部暫存將隨核心釋放：'+errorMessage(e));}}
+          }
+        };
+        await collect(path,0,true);
+        activeCount++;activeBytes+=entry.size;
+        log('【Android 檢查完成】'+(index+1)+'/'+staged.length+'；已保留 '+result.length+' 個合格附件；本核心累計 '+activeCount+' 段／'+(activeBytes/MB).toFixed(2)+'MiB（非實測記憶體用量）');
+      }catch(e){
+        corrupt=corrupt||memoryFault(e);
+        log('【Android 驗證失敗定位】初始片段 '+(index+1)+'/'+staged.length+'；大小 '+entry.size+' bytes；'+errorMessage(e));
+        throw e;
+      }finally{
+        if(corrupt)await closeGroup('Android 驗證核心異常，立即釋放',true);
+        else{
+          if(mounted)try{await engine.unmount(inputDir)}catch(e){log('Android 驗證掛載隨核心釋放：'+errorMessage(e));}
+          try{await engine.deleteDir(inputDir)}catch(_){}
+        }
+      }
+      await stage.removeEntry(entry.name);
+    }
+    log('【Android 隔離驗證完成】'+staged.length+' 個初始片段、'+result.length+' 個合格附件；最大 '+(largest/MB).toFixed(2)+'MiB，局部重切 '+repaired+' 次；尚未寄信');
+    return result;
+  }catch(e){
+    if(/QuotaExceededError|quota/i.test(e?.name+' '+errorMessage(e)))
+      throw Error('Android 驗證暫存空間不足，已停止且不寄信；請釋放空間後重新分割');
+    throw e;
+  }finally{
+    await closeGroup('Android 驗證工作結束，釋放核心');
+    if(stageRoot&&stageName){try{await stageRoot.removeEntry(stageName,{recursive:true})}catch(e){log('Android 驗證暫存未能立即清理，超過24小時後再掃描：'+errorMessage(e));}finally{activeAndroidVerifyStages.delete(stageName);}}
+  }
+}
+
 async function splitVideo(file, windowRange = null, virtualInput = null) {
   // 第二階段可直接讀取 FFmpeg 檔案系統內的中間影片，不複製數百 MiB 到 JS 記憶體。
   const input = virtualInput ? null : (inputCopies.get(file) || file);
@@ -1553,7 +1713,7 @@ async function splitVideo(file, windowRange = null, virtualInput = null) {
   const outExt = ['webm','mkv'].includes(ext) ? ext : 'mp4';
   const mime = {mp4:'video/mp4',webm:'video/webm',mkv:'video/x-matroska'}[outExt];
   const pattern = dir + '/part_%06d.' + outExt, keyPath = dir + '/keyframe.bin';
-  let mounted = false, written = false, phase = '讀取原始影片', failedCleanup = false, engineCorrupted = false;
+  let mounted = false, written = false, phase = '讀取原始影片', failedCleanup = false, engineCorrupted = false, engineRetired = false;
   let duration = 0, videoCodec = '', audioStreams = 0;
   const messages = [];
   const capture = ({message}) => { messages.push(String(message)); if (messages.length > 12) messages.shift(); };
@@ -1689,6 +1849,26 @@ async function splitVideo(file, windowRange = null, virtualInput = null) {
     if (code !== 0) throw Error('影片分割失敗：'+messages.slice(-4).join(' | '));
     const paths = (await engine.listDir(dir)).filter(e => !e.isDir && e.name.startsWith('part_')).map(e => dir+'/'+e.name).sort();
     if (!paths.length) throw Error('沒有產生分割片段');
+    if(IS_ANDROID&&!windowRange&&!virtualInput&&file.size>96*MB){
+      // ≤1GB remains one-pass ordinary splitting; isolate only its validation FS.
+      const parts=await timed('Android 隔離畫面驗證',()=>validateAndroidSplitParts({
+        engine,paths,outExt,mime,seconds,sourceSize:file.size,
+        onPhase:label=>{phase=label;status(label+'：'+file.name);setWorkProgress('Android 分段驗證',label)},
+        retireOriginal:async()=>{
+          try{
+            if(mounted){await engine.unmount(inputDir);mounted=false;}
+            if(written){await engine.deleteFile(source);written=false;}
+            await engine.deleteDir(inputDir);await engine.deleteDir(dir);
+          }catch(e){log('原分割暫存將隨核心釋放：'+errorMessage(e));}
+          finally{
+            engineRetired=true;engine.off('log',capture);
+            if(ffmpeg?.engine===engine)resetFFmpeg('Android 初始片段已存本機，先釋放整批分割核心再驗證');
+          }
+        }
+      }));
+      status('Android 分割與隔離驗證完成：'+parts.length+' 段，耗時 '+formatElapsed((performance.now()-started)/1000));
+      return parts;
+    }
     const result = [];
     let largest = 0, repaired = 0;
     // Only split an oversized fragment. Never restart the full original video.
@@ -1766,10 +1946,10 @@ async function splitVideo(file, windowRange = null, virtualInput = null) {
     if (/NotReadableError|File could not be read/.test(detail)) throw fileReadError(file, error);
     throw Error(phase + '失敗：' + detail + '。' + messages.slice(-4).join(' | '));
   } finally {
-    if (workMeter) workMeter(); engine.off('log', capture);
-    if(engineCorrupted)resetFFmpeg('WASM 記憶體異常，禁止使用已損壞的檔案系統');
+    if (workMeter) workMeter(); if(!engineRetired)engine.off('log', capture);
+    if(engineCorrupted&&!engineRetired)resetFFmpeg('WASM 記憶體異常，禁止使用已損壞的檔案系統');
     try {
-      if(!engineCorrupted){
+      if(!engineCorrupted&&!engineRetired){
       await clearParts();
       if (mounted) await engine.unmount(inputDir);
       if (written) await engine.deleteFile(source);
@@ -3333,7 +3513,7 @@ $('clearSaved').onclick=()=>{
 };
 $('clearOrphans').onclick=async()=>{
   if(running||batchRunning){status('請等目前工作結束再清理');return;}
-  if(!confirm('清理本網站舊的 Android 本機影片副本？不會刪手機原始影片；請勿同時在另一個分頁執行影片分割。'))return;
+  if(!confirm('清理本網站舊的 Android 本機影片副本與驗證暫存？不會刪手機原始影片；請勿同時在另一個分頁執行影片分割。'))return;
   try{const n=await cleanupOrphanStagedSources(true);status(`已清理 ${n} 個舊暫存檔（本次工作仍使用中的副本不會刪除）`);}catch(e){status('清理暫存失敗：'+errorMessage(e));}
 };
 $('resumeSaved').onclick=async()=>{
@@ -3534,3 +3714,4 @@ window.addEventListener('load',()=>{
   loadFFmpeg().catch(error=>{log('自動檢查失敗，可按「檢查 FFmpeg 核心」重試：'+errorMessage(error));});
 },{once:true});
 </script></body></html>
+
