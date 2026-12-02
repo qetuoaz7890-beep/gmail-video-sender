@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大量發送小工具 v10.20</title>
+<title>大量發送小工具 v10.21</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#eaf0ff;background:#0b1220;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:16px}main{max-width:850px;margin:auto}h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.1rem;margin:0 0 16px}h3{font-size:1rem;margin:8px 0}.muted,small{color:#b2c0d8;font-size:.88rem;line-height:1.6}.panel{background:#17243a;border:1px solid #344862;border-radius:15px;padding:18px;margin:14px 0}label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;min-width:0;padding:12px;background:#0d192d;color:#fff;border:1px solid #536683;border-radius:9px;font:inherit;font-size:16px}input[type=file]{padding:10px}input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:#64b6ff}button{border:0;border-radius:9px;min-height:46px;padding:12px 14px;font:inherit;font-weight:650;background:#64b6ff;color:#071426;cursor:pointer;overflow-wrap:anywhere}button.secondary{background:#344963;color:#fff}button.warn{background:#ffce74;color:#271a00}button.danger{background:#442d38;color:#ffcbce;border:1px solid #795261}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #91ceff;outline-offset:3px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.main-actions{margin-top:0}.checkline,.testMode{display:flex;align-items:center;gap:10px;font-size:.92rem;line-height:1.6;font-weight:500}.testMode span{flex:1}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 6px}.stat{background:#0d192d;border-radius:10px;padding:13px;overflow-wrap:anywhere;font-size:.85rem;color:#b2c0d8}.stat b{display:block;font-size:1.25rem;margin-top:5px;color:#fff}progress{width:100%;height:14px;accent-color:#64b6ff}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:12px;background:#091426;padding:12px;border-radius:9px}.notice{color:#ffdc95;line-height:1.6;overflow-wrap:anywhere}.state-card{background:#0d192d;border-radius:12px;padding:14px;margin:14px 0}.state-card>div+div{margin-top:9px}#status{color:#edf4ff;font-weight:600}#elapsedPanel{font-size:.85rem}#budgetInfo{font-size:.9rem}.fold{border-top:1px solid #344862;margin-top:16px;padding-top:14px}.fold>summary{cursor:pointer;min-height:36px;font-weight:600;color:#d5e5ff;line-height:1.6;overflow-wrap:anywhere}.fold[open]>summary{margin-bottom:12px}.testHint{line-height:1.7;font-size:.88rem;color:#b2c0d8;margin:8px 0}#queueInfo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}#recipientHint{min-height:1.5em;margin-top:8px}#contactEditorTitle{margin-top:8px}.badge{display:inline-block;padding:6px 10px;border-radius:8px;background:#493f25;color:#ffdf91;font-weight:650;margin-bottom:12px;font-size:.9rem}[hidden]{display:none!important}#resumeBudget,#resumeSaved{width:100%;margin-top:10px}.recover-box{border:1px solid #795f38;background:#29261f;border-radius:10px;padding:12px;margin-top:14px}.footer-note{margin:18px 0;text-align:center}.footer-note .fold{text-align:left}.single-action{width:100%;margin:12px 0}.version{color:#a8b9d3;font-size:.85rem;font-weight:400;white-space:nowrap}.header-note{margin:5px 0 18px}@media(min-width:700px){body{padding:24px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.main-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.contact-fields{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}}@media(max-width:380px){body{padding:10px}.panel{padding:14px}button{padding:11px 8px;font-size:.92rem}}
 
@@ -50,7 +50,7 @@
 </style>
 </head>
 <body><main>
-<h1>📨 大量發送小工具 <span class="version">v10.20</span></h1>
+<h1>📨 大量發送小工具 <span class="version">v10.21</span></h1>
 <p class="muted header-note">選擇收件人與影片，即可分割寄送。</p>
 <section class="panel" aria-labelledby="mailTitle">
 <h2 id="mailTitle">① 寄送設定</h2>
@@ -141,7 +141,7 @@
 <button class="secondary single-action" id="export" type="button">匯出寄送紀錄</button>
 </section>
 <div class="footer-note"><details class="fold"><summary>版本與使用說明</summary>
-<div id="buildInfo" class="muted" aria-live="polite">版本：v10.20｜正在啟動；若此訊息一直不變，表示程式尚未成功啟動。</div>
+<div id="buildInfo" class="muted" aria-live="polite">版本：v10.21｜正在啟動；若此訊息一直不變，表示程式尚未成功啟動。</div>
 <p class="muted">每輪接近 1.8GB 時暫停，需手動繼續。容量依附件檔案計算，不含郵件編碼。</p>
 <p class="muted">正式模式：大於 1GB 先規劃約 300MB 的分段，再逐批製作、分割成 19MiB 內附件與寄送；手機依可用記憶體調整批次容量。≤1GB 沿用原有流程。</p>
 </details></div>
@@ -150,7 +150,7 @@
 'use strict';
 const $=id=>document.getElementById(id),MB=1024*1024,MAX=19*MB,MIN_VIDEO_BYTES=8192,BATCH_THRESHOLD=1024*MB,GMAIL_SCOPE='https://www.googleapis.com/auth/gmail.send';
 const GOOGLE_CLIENT_ID='612458875877-1ollgc131numte9m68512cotu26b2qri.apps.googleusercontent.com';
-const BUILD_TAG='2026-12-02-v10.20-batch-progress-upload.1';
+const BUILD_TAG='2026-12-02-v10.21-standard-send.1';
 $('buildInfo').textContent='載入版本：'+BUILD_TAG;
 const AUTH_REFRESH_AFTER_MS=50*60*1000;
 // Native MP4 sample-table remux: no FFmpeg, no codec changes, bounded file ranges.
@@ -770,12 +770,13 @@ function clockPause(){
 function clockReset(){uiFileIndex=0;jobClock.totalMs=0;jobClock.activeSince=null;jobClock.everStarted=false;jobClock.stage='尚未開始';jobClock.stageSince=null;jobClock.stageMs=0;clockRender();}
 setInterval(clockRender,1000);
 function log(s){s=displayErrorText(s);const t=new Date().toLocaleTimeString('zh-TW',{hour12:false});logs.push(`[${t}] ${s}`);$('log').textContent=logs.slice(-120).join('\n');$('log').scrollTop=$('log').scrollHeight}
-const ffmpegTimestampWarnings={count:0,lastReported:0};
+const ffmpegTimestampWarnings={count:0,lastReported:0,samples:[]};
 function logFFmpegDiagnostic(message){
   message=String(message);
   // Only aggregate the two known repetitive timestamp warnings. Keep all other errors.
   if(/Invalid timestamps stream=|Invalid DTS:.*replacing by guess/.test(message)){
     const state=ffmpegTimestampWarnings;state.count++;
+    if(state.samples.length<3){state.samples.push(message.slice(0,240));log('【時間戳原始診斷】'+message.slice(0,240));}
     if(state.count===1||Date.now()-state.lastReported>=15000){
       state.lastReported=Date.now();
       log(`【影片時間戳警告】累計 ${state.count} 筆；重複訊息已彙整，片段仍須通過原有畫面與容量驗證`);
@@ -978,6 +979,17 @@ function errorMessage(error) {
   return 'FFmpeg 未回傳錯誤內容';
 }
 let inputCopies = new WeakMap(), selectionReady = Promise.resolve(), selectionEpoch = 0;
+// 只對明確簽名做辨識；不靠副檔名判定損壞，也不修改原影片。
+async function inspectSourceContainer(file){
+  const a=new Uint8Array(await file.slice(0,65536).arrayBuffer());
+  if(a.length>=4&&a[0]===0x1a&&a[1]===0x45&&a[2]===0xdf&&a[3]===0xa3)return 'Matroska/WebM';
+  for(const stride of [188,192,204]){
+    const first=stride===192?4:0;
+    if(a.length>first+4*stride&&[0,1,2,3,4].every(n=>a[first+n*stride]===0x47))return 'MPEG-TS';
+  }
+  if(a.length>=12&&String.fromCharCode(...a.subarray(0,4))==='RIFF'&&String.fromCharCode(...a.subarray(8,12))==='AVI ')return 'AVI';
+  return '';
+}
 // V8 Android local file-reference stability: Stream a durable copy into Origin Private File System
 // rather than retaining an ephemeral Files/Photos picker reference across long operations.
 // OPFS is browser-local storage, never a remote upload. Chunks bound JS memory usage.
@@ -2649,6 +2661,12 @@ async function prepareAllLargeNativeGroups(plan){
   if(plan.file.size<=BATCH_THRESHOLD)return false;
   const ext=plan.file.name.split('.').pop().toLowerCase();
   if(!['mp4','mov','m4v'].includes(ext))return false;
+  const container=await inspectSourceContainer(inputCopies.get(plan.file)||plan.file);
+  if(container){
+    plan.nativeUnsupported=true;plan.keyIndexAttempted=true;
+    log(`【來源格式辨識】副檔名為 ${ext}，檔頭辨識為 ${container}；使用 FFmpeg 安全逐批流程，不套用 MP4 索引快切。畫面、容量與跨批邊界仍須逐一驗證`);
+    return false;
+  }
   let idx;
   try{
     status('影片檔案大於1GB開始分段剪輯（切點規劃）｜分析 MP4 取樣索引…');
@@ -2663,6 +2681,8 @@ async function prepareAllLargeNativeGroups(plan){
     }
   }catch(e){
     if(/不支援|不適用|碎片化|沒有合格的關鍵影格|取樣表|多重編碼|軌道資訊|moov\/ftyp|MP4 box|加密或特殊|標頭|不是有效的 MP4/.test(errorMessage(e))){
+      plan.nativeUnsupported=true;
+      if(/moov\/ftyp|MP4 box|標頭|不是有效的 MP4/.test(errorMessage(e)))plan.keyIndexAttempted=true;
       log('【300MB 規劃不適用】'+errorMessage(e)+'；使用原有安全逐批流程');
       return false;
     }
@@ -3035,7 +3055,7 @@ $('tailProbe').onclick=async()=>{
   }
 };
 $('prepare').onclick=prepare;$('stop').onclick=()=>{stopRequested=true;status('已要求暫停；等待目前操作完成…')};
-// Gmail 媒體上傳使用原始 RFC 822 MIME，不再對整封信做第二層 Base64URL。
+// 先分塊建立 RFC 822 MIME；標準寄送再逐塊封裝為 Base64URL JSON Blob。
 // 57 bytes = 76 個 Base64 字元，分組大小是 57 的整數倍以確保跨塊不插入額外填補位元。
 function b64utf8(s){
   const b=new TextEncoder().encode(s);
@@ -3081,26 +3101,28 @@ async function makeMimeMessage(item,index,{testOnly=false,guarded=false}={}){
   parts.push(`--${boundary}--\r\n`);
   return new Blob(parts,{type:'message/rfc822'});
 }
-// 僅作為特定確定性 4xx（伺服器明確拒絕媒體上傳）時的相容退路。
-// chunk 的結尾保留 0–2 個 bytes，避免 chunk 間 Base64URL 位元錯位。
-async function blobToBase64Url(blob,guarded=false){
-  const output=[];let carry=new Uint8Array(0);
+// 標準 messages.send JSON：逐塊編碼後立即建立 Blob，避免同時保留完整 raw 字串和 JSON 字串。
+// Base64URL 僅含安全 ASCII；跨塊保留 0–2 bytes，只有最後一塊允許不足三個 bytes。
+async function mimeToJSONBlob(blob,guarded=false){
+  const output=['{"raw":"'];let carry=new Uint8Array(0);
   for(let offset=0;offset<blob.size;offset+=1024*1024){
     if(guarded)assertSendReady();
     const chunk=new Uint8Array(await blob.slice(offset,Math.min(blob.size,offset+1024*1024)).arrayBuffer());
     let bytes=chunk;
     if(carry.byteLength){bytes=new Uint8Array(carry.byteLength+chunk.byteLength);bytes.set(carry);bytes.set(chunk,carry.byteLength)}
     const full=bytes.byteLength-bytes.byteLength%3;
-    for(let pos=0;pos<full;pos+=3*8192){
-      output.push(btoa(String.fromCharCode(...bytes.subarray(pos,Math.min(full,pos+3*8192))))
+    const encoded=[];
+    for(let pos=0;pos<full;pos+=3*8192)
+      encoded.push(btoa(String.fromCharCode(...bytes.subarray(pos,Math.min(full,pos+3*8192))))
         .replace(/\+/g,'-').replace(/\//g,'_'));
-    }
+    output.push(new Blob([encoded.join('')]));
     carry=bytes.slice(full);
     await yieldPackTask();
     if(guarded)assertSendReady();
   }
   if(carry.byteLength)output.push(btoa(String.fromCharCode(...carry)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
-  return output.join('');
+  output.push('"}');
+  return new Blob(output,{type:'application/json'});
 }
 // Gmail resumable transport. No mailbox-read scope and no blind POST retry.
 // Protocol: https://developers.google.com/workspace/gmail/api/guides/uploads
@@ -3121,16 +3143,17 @@ function validUploadURL(value){
 async function gmailRequest(phase,url,options,timeout=120000){
   if(sessionTestMode)throw deliveryError('測試模式安全阻擋：禁止任何 Gmail 網路請求');
   const controller=new AbortController(),started=performance.now();
-  const timer=setTimeout(()=>controller.abort(),timeout);
+  const timer=setTimeout(()=>controller.abort(),timeout);let receivedStatus=null;
   try{
     const response=await fetch(url,{...options,signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    receivedStatus=response.status;
     // Keep the timeout active while consuming the response body too.
     const text=await response.text();
     log(`【Gmail 連線】${phase}；HTTP ${response.status}；${formatElapsed((performance.now()-started)/1000)}`);
     if(response.status===401){token='';tokenAcquiredAt=0;tokenExpiresAt=0;$('authState').textContent='授權已失效，請重新連結 Gmail';}
     return {status:response.status,ok:response.ok,headers:response.headers,text};
   }catch(e){
-    log(`【Gmail 連線】${phase}；${requestErrorText(e)}；${formatElapsed((performance.now()-started)/1000)}；網路=${networkStateText()}；頁面=${pageStateText()}`);
+    log(`【Gmail 連線】${phase}；${requestErrorText(e)}；${receivedStatus===null?'未取得可讀取的 HTTP 回應（可能為網路或跨來源限制，尚未確認）':'已收到 HTTP '+receivedStatus+'，讀取回應內容失敗'}；${formatElapsed((performance.now()-started)/1000)}；網路=${networkStateText()}；頁面=${pageStateText()}`);
     // Do not log the session URI or access token. online=true is not a reachability test.
     throw deliveryError(`${phase}：${controller.signal.aborted?'連線逾時':(e.message||String(e))}`);
   }finally{clearTimeout(timer);}
@@ -3248,23 +3271,21 @@ async function sendMediaCompatible(item,mime){
 }
 async function sendJSONCompatible(item,mime){
   assertSendReady();
-  const raw=await packStep(item,'相容格式編碼',()=>blobToBase64Url(mime,true));
+  const body=await packStep(item,'標準寄送編碼',()=>mimeToJSONBlob(mime,true));
   assertSendReady();
-  const jsonStarted=Date.now(),body=JSON.stringify({raw});
-  log(`【封裝階段】${item.name}：JSON序列化；${formatElapsed((Date.now()-jsonStarted)/1000)}`);
-  assertSendReady();
+  log(`【標準寄送】${item.name}：${(body.size/MB).toFixed(2)}MiB；分塊封裝完成，等待 Gmail 郵件編號`);
   if(stopRequested)throw deliveryError('已暫停；此封尚未開始上傳','paused');
   let response;
   item.jsonAttempted=true;saveCheckpoint();
   try{
-    response=await gmailRequest('相容上傳', 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{
+    response=await gmailRequest('標準寄送', 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{
       method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body
     },180000);
   }catch(e){throw deliveryError(e.message+'；此封結果不明，請核對已寄件匣','uncertain');}
   const result=completedUpload(response);
   if(result)return result;
   if(response.ok||response.status>=500||response.status===408||response.status===429)
-    throw deliveryError('相容上傳未取得可確認的成功結果，請核對已寄件匣','uncertain');
+    throw deliveryError('標準寄送未取得可確認的成功結果，請核對已寄件匣','uncertain');
   item.jsonAttempted=false;saveCheckpoint();throw gmailHTTPError(response);
 }
 async function initiateUpload(item,mime){
@@ -3362,10 +3383,10 @@ async function sendOne(item,index){
   try{mime=await makeMimeMessage(item,index,{guarded:true});}catch(e){if(e.delivery==='paused'){preSendPauseReason=e.message;throw e;}throw deliveryError(e.message,uploadFailureState(item));}
   log(`【Gmail 封裝】${item.name}：${(mime.size/MB).toFixed(2)}MiB；${formatElapsed((performance.now()-started)/1000)}`);
   assertSendReady();
-  if(!item.upload&&(item.transport==='json'||item.transport==='media'||gmailJsonFallback)){
-    saveCheckpoint();return await sendCompatible(item,mime);
-  }
-  item.transport='resumable';saveCheckpoint();return await sendResumable(item,mime);
+  // 已有續傳工作只查詢／接續原工作；新寄件直接走標準 JSON API。
+  // 網路錯誤後絕不切換 endpoint 或自動重發，保留舊版結果不明保護。
+  if(item.upload)return await sendResumable(item,mime);
+  item.transport='json';saveCheckpoint();return await sendJSONCompatible(item,mime);
 }
 function markItemSent(item,result){
   if(item.state==='sent')return;
@@ -3644,7 +3665,7 @@ function buildExportLog(){
     '\n'+logs.join('\n')+'\n\n附件名稱\t傳送狀態\tGmail 郵件編號\t說明\n'+
     items.map(x=>`${x.name}\t${itemStateText(x)}\t${x.gmailId||''}\t${displayErrorText(x.error)}`).join('\n');
 }
-$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildExportLog()],{type:'text/plain;charset=utf-8'}));a.download='gmail-v10.20-寄送紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildExportLog()],{type:'text/plain;charset=utf-8'}));a.download='gmail-v10.21-寄送紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 // 常用收件人只改變輸入欄位，寄送與安全續傳仍沿用原有收件人檢查。
 const RECIPIENT_BOOK_KEY='bulk_sender_recipient_book_v1';
 const LEGACY_RECIPIENT_KEY='v44_recipient';
@@ -3793,9 +3814,10 @@ function initializeRecipients(){
 initializeRecipients();refresh();
 // 網頁啟動後預先載入核心；與手動檢查共用 loadFFmpeg() 的單一載入 Promise。
 window.addEventListener('load',()=>{
-  log(`程式版本：${BUILD_TAG}；先規劃後逐批製作／寄送／清理；大於 1GB 不預設複製整片；Gmail 可續傳上傳／結果核對；最多雙封並行；每輪1.8GB等待手動繼續；測試模式絕不寄信`);
+  log(`程式版本：${BUILD_TAG}；先規劃後逐批製作／寄送／清理；大於 1GB 不預設複製整片；Gmail 標準寄送／保留舊續傳結果核對；最多雙封並行；每輪1.8GB等待手動繼續；測試模式絕不寄信`);
   void cleanupOrphanStagedSources(false).then(n=>{if(n)log(`啟動時清理 ${n} 個超過 24 小時的舊暫存檔`)}).catch(e=>log('舊暫存掃描失敗：'+errorMessage(e)));
   log(`【批次容量設定】手機記憶體回報 ${REPORTED_DEVICE_MEMORY||'不支援'}GiB；正式目標 ${(GROUP_TARGET/MB).toFixed(0)}MiB，測試目標 ${(TEST_GROUP_TARGET/MB).toFixed(0)}MiB，硬上限不變`);
   loadFFmpeg().catch(error=>{log('自動檢查失敗，可按「檢查 FFmpeg 核心」重試：'+errorMessage(error));});
 },{once:true});
 </script></body></html>
+
