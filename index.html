@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大量發送小工具 v10.19</title>
+<title>大量發送小工具 v10.20</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#eaf0ff;background:#0b1220;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:16px}main{max-width:850px;margin:auto}h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.1rem;margin:0 0 16px}h3{font-size:1rem;margin:8px 0}.muted,small{color:#b2c0d8;font-size:.88rem;line-height:1.6}.panel{background:#17243a;border:1px solid #344862;border-radius:15px;padding:18px;margin:14px 0}label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;min-width:0;padding:12px;background:#0d192d;color:#fff;border:1px solid #536683;border-radius:9px;font:inherit;font-size:16px}input[type=file]{padding:10px}input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:#64b6ff}button{border:0;border-radius:9px;min-height:46px;padding:12px 14px;font:inherit;font-weight:650;background:#64b6ff;color:#071426;cursor:pointer;overflow-wrap:anywhere}button.secondary{background:#344963;color:#fff}button.warn{background:#ffce74;color:#271a00}button.danger{background:#442d38;color:#ffcbce;border:1px solid #795261}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #91ceff;outline-offset:3px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.main-actions{margin-top:0}.checkline,.testMode{display:flex;align-items:center;gap:10px;font-size:.92rem;line-height:1.6;font-weight:500}.testMode span{flex:1}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 6px}.stat{background:#0d192d;border-radius:10px;padding:13px;overflow-wrap:anywhere;font-size:.85rem;color:#b2c0d8}.stat b{display:block;font-size:1.25rem;margin-top:5px;color:#fff}progress{width:100%;height:14px;accent-color:#64b6ff}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:12px;background:#091426;padding:12px;border-radius:9px}.notice{color:#ffdc95;line-height:1.6;overflow-wrap:anywhere}.state-card{background:#0d192d;border-radius:12px;padding:14px;margin:14px 0}.state-card>div+div{margin-top:9px}#status{color:#edf4ff;font-weight:600}#elapsedPanel{font-size:.85rem}#budgetInfo{font-size:.9rem}.fold{border-top:1px solid #344862;margin-top:16px;padding-top:14px}.fold>summary{cursor:pointer;min-height:36px;font-weight:600;color:#d5e5ff;line-height:1.6;overflow-wrap:anywhere}.fold[open]>summary{margin-bottom:12px}.testHint{line-height:1.7;font-size:.88rem;color:#b2c0d8;margin:8px 0}#queueInfo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}#recipientHint{min-height:1.5em;margin-top:8px}#contactEditorTitle{margin-top:8px}.badge{display:inline-block;padding:6px 10px;border-radius:8px;background:#493f25;color:#ffdf91;font-weight:650;margin-bottom:12px;font-size:.9rem}[hidden]{display:none!important}#resumeBudget,#resumeSaved{width:100%;margin-top:10px}.recover-box{border:1px solid #795f38;background:#29261f;border-radius:10px;padding:12px;margin-top:14px}.footer-note{margin:18px 0;text-align:center}.footer-note .fold{text-align:left}.single-action{width:100%;margin:12px 0}.version{color:#a8b9d3;font-size:.85rem;font-weight:400;white-space:nowrap}.header-note{margin:5px 0 18px}@media(min-width:700px){body{padding:24px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.main-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.contact-fields{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}}@media(max-width:380px){body{padding:10px}.panel{padding:14px}button{padding:11px 8px;font-size:.92rem}}
 
@@ -50,7 +50,7 @@
 </style>
 </head>
 <body><main>
-<h1>📨 大量發送小工具 <span class="version">v10.19</span></h1>
+<h1>📨 大量發送小工具 <span class="version">v10.20</span></h1>
 <p class="muted header-note">選擇收件人與影片，即可分割寄送。</p>
 <section class="panel" aria-labelledby="mailTitle">
 <h2 id="mailTitle">① 寄送設定</h2>
@@ -99,6 +99,8 @@
 <div class="work-row"><span id="workFileLabel" class="work-label">目前影片</span><span id="workFileIndex" class="work-value numeric-value">—</span></div>
 <div id="workFileName" class="work-filename"></div>
 <div id="workBatchRow" class="work-row" hidden><span class="work-label">目前批次</span><span id="workBatch" class="work-value numeric-value">—</span></div>
+<div id="workBatchTotalRow" class="work-row" hidden><span class="work-label">總批數</span><span id="workBatchTotal" class="work-value numeric-value">—</span></div>
+<div id="workBatchState" class="muted" hidden></div>
 </div>
 <div id="budgetInfo" class="budget-row" aria-live="polite"><div class="work-row"><span class="work-label">本輪已寄容量</span><span id="budgetValue" class="work-value numeric-value">0.000 / 1.8 GB</span></div><div id="budgetState"></div></div>
 <button id="resumeBudget" class="warn" type="button" style="display:none">繼續寄送（下一輪1.8GB）</button>
@@ -139,7 +141,7 @@
 <button class="secondary single-action" id="export" type="button">匯出寄送紀錄</button>
 </section>
 <div class="footer-note"><details class="fold"><summary>版本與使用說明</summary>
-<div id="buildInfo" class="muted" aria-live="polite">版本：v10.19｜正在啟動；若此訊息一直不變，表示程式尚未成功啟動。</div>
+<div id="buildInfo" class="muted" aria-live="polite">版本：v10.20｜正在啟動；若此訊息一直不變，表示程式尚未成功啟動。</div>
 <p class="muted">每輪接近 1.8GB 時暫停，需手動繼續。容量依附件檔案計算，不含郵件編碼。</p>
 <p class="muted">正式模式：大於 1GB 先規劃約 300MB 的分段，再逐批製作、分割成 19MiB 內附件與寄送；手機依可用記憶體調整批次容量。≤1GB 沿用原有流程。</p>
 </details></div>
@@ -148,7 +150,7 @@
 'use strict';
 const $=id=>document.getElementById(id),MB=1024*1024,MAX=19*MB,MIN_VIDEO_BYTES=8192,BATCH_THRESHOLD=1024*MB,GMAIL_SCOPE='https://www.googleapis.com/auth/gmail.send';
 const GOOGLE_CLIENT_ID='612458875877-1ollgc131numte9m68512cotu26b2qri.apps.googleusercontent.com';
-const BUILD_TAG='2026-12-01-v10.19-android-validation-isolation.1';
+const BUILD_TAG='2026-12-02-v10.20-batch-progress-upload.1';
 $('buildInfo').textContent='載入版本：'+BUILD_TAG;
 const AUTH_REFRESH_AFTER_MS=50*60*1000;
 // Native MP4 sample-table remux: no FFmpeg, no codec changes, bounded file ranges.
@@ -676,6 +678,22 @@ function shortStage(value){
   if(/尾段/.test(text))return '測試最後一批';
   return text.replace(/^第一階段[：:]?/,'').replace(/影片準備／讀取/,'讀取影片');
 }
+// Exact cut-point counts and adaptive estimates must remain visibly distinct.
+function batchProgressInfo(plan){
+  if(!plan)return null;
+  const exact=plan.groups?.length||0;
+  const current=plan.preparingGroupIndex||plan.groupIndex||0;
+  let estimate=plan.groupEstimate||Math.ceil(plan.file.size/targetFor(plan));
+  const end=Number.isFinite(plan.pendingEnd)?plan.pendingEnd:plan.position;
+  if(!exact&&plan.duration>0&&end>0&&plan.groupIndex>0)
+    estimate=Math.ceil(plan.duration/(end/plan.groupIndex));
+  const total=Math.max(current,exact||estimate||1);
+  return {current,total,exact:!!exact};
+}
+function batchProgressText(plan){
+  const p=batchProgressInfo(plan);
+  return p?`目前${p.current?`第 ${p.current} 批`:'規劃中'}／${p.exact?'共':'預估約'} ${p.total} 批`:'';
+}
 function renderWorkContext(){
   const files=Array.from($('files').files),file=batchPlan?.file||files[Math.min(uiFileIndex,Math.max(0,files.length-1))];
   const sendingGroup=!batchPlan&&files.length>1&&/Gmail 寄送|本機模擬寄送/.test(jobClock.stage);
@@ -698,8 +716,16 @@ function renderWorkContext(){
     }));
     $('fileDetailsEmpty').hidden=files.length>0;
   }
-  $('workBatchRow').hidden=!batchPlan;
-  if(batchPlan){const n=batchPlan.groupIndex,total=batchPlan.groups?.length;uiText('workBatch',n>0?(total?`${n} / ${total}`:`第 ${n} 批`):'規劃中');}
+  for(const id of ['workBatchRow','workBatchTotalRow','workBatchState'])$(id).hidden=!batchPlan;
+  if(batchPlan){
+    const p=batchProgressInfo(batchPlan);
+    uiText('workBatch',p.current?`第 ${p.current} 批`:'規劃中');
+    uiText('workBatchTotal',`${p.exact?'共':'預估約'} ${p.total} 批`);
+    const batch=items.slice(batchPlan.batchStart||0),sent=batch.filter(x=>x.state==='sent').length;
+    const state=batchPlan.preparingGroupIndex?'正在分割本批影片':batch.some(x=>x.state==='uncertain')?'寄送結果待確認':
+      batch.some(x=>x.state==='sending')?'正在寄送本批附件':sent<batch.length?'本批附件等待寄送':'本批附件已完成';
+    uiText('workBatchState',`${state}${!batchPlan.preparingGroupIndex&&batch.length?`；本批已確認 ${sent} / ${batch.length} 封`:''}${p.exact?'':'；總批數依實際分割進度調整'}`);
+  }
   const progress=$('progress');
   uiText('workPercent',progress.hasAttribute('value')?`${Math.max(0,Math.min(100,Math.round(progress.value)))}%`:'處理中');
 }
@@ -744,6 +770,20 @@ function clockPause(){
 function clockReset(){uiFileIndex=0;jobClock.totalMs=0;jobClock.activeSince=null;jobClock.everStarted=false;jobClock.stage='尚未開始';jobClock.stageSince=null;jobClock.stageMs=0;clockRender();}
 setInterval(clockRender,1000);
 function log(s){s=displayErrorText(s);const t=new Date().toLocaleTimeString('zh-TW',{hour12:false});logs.push(`[${t}] ${s}`);$('log').textContent=logs.slice(-120).join('\n');$('log').scrollTop=$('log').scrollHeight}
+const ffmpegTimestampWarnings={count:0,lastReported:0};
+function logFFmpegDiagnostic(message){
+  message=String(message);
+  // Only aggregate the two known repetitive timestamp warnings. Keep all other errors.
+  if(/Invalid timestamps stream=|Invalid DTS:.*replacing by guess/.test(message)){
+    const state=ffmpegTimestampWarnings;state.count++;
+    if(state.count===1||Date.now()-state.lastReported>=15000){
+      state.lastReported=Date.now();
+      log(`【影片時間戳警告】累計 ${state.count} 筆；重複訊息已彙整，片段仍須通過原有畫面與容量驗證`);
+    }
+    return;
+  }
+  if(/error|failed|invalid/i.test(message))log('FFmpeg: '+message.slice(0,160));
+}
 function status(s){
   s=displayErrorText(s);log(s);
   let visible=s;
@@ -899,7 +939,7 @@ async function loadFFmpeg(){
       let started=false;
       for(let attempt=0;attempt<3&&!started;attempt++){
         engine=new mod.FFmpeg();
-        engine.on('log',({message})=>{if(/error|failed|invalid/i.test(message))log('FFmpeg: '+message.slice(0,160))});
+        engine.on('log',({message})=>logFFmpegDiagnostic(message));
         try{
           await Promise.race([
             engine.load({classWorkerURL:workerUrl,coreURL:coreModuleURL,wasmURL:coreWasm}),
@@ -956,13 +996,13 @@ function loadCheckpoint(){
   try{const r=JSON.parse(localStorage.getItem(CHECKPOINT_KEY)||'null');return r?.version===10&&r?.source?.name?r:null;}
   catch(e){log('讀取前次進度失敗：'+errorMessage(e));return null;}
 }
-function summarizeItem(x){return {name:x.name,size:x.size||x.blob?.size||0,state:x.state,gmailId:x.gmailId||'',error:x.error||'',mailRecipe:x.mailRecipe||null,contentHash:x.contentHash||'',transport:x.transport||'',jsonAttempted:!!x.jsonAttempted,upload:x.upload?{...x.upload}:null,budgetCharge:x.budgetCharge?{...x.budgetCharge}:null};}
+function summarizeItem(x){return {name:x.name,size:x.size||x.blob?.size||0,state:x.state,gmailId:x.gmailId||'',error:x.error||'',mailRecipe:x.mailRecipe||null,contentHash:x.contentHash||'',transport:x.transport||'',jsonAttempted:!!x.jsonAttempted,mediaAttempted:!!x.mediaAttempted,upload:x.upload?{...x.upload}:null,budgetCharge:x.budgetCharge?{...x.budgetCharge}:null};}
 function saveCheckpoint(){
   const p=batchPlan;
   if(!p||p.testMode||!p.fileDigest)return;
   const data={version:10,savedAt:Date.now(),sendBudget:{...sendBudget},source:{name:p.file.name,size:p.file.size,lastModified:p.file.lastModified,type:p.file.type,digest:p.fileDigest},
     position:p.position,pendingEnd:p.pendingEnd,groupIndex:p.groupIndex,batchStart:p.batchStart||0,
-    duration:p.duration,mode:p.firstStageComplete?'nativePlanned':'compat',items:items.map(summarizeItem)};
+    duration:p.duration,groupEstimate:batchProgressInfo(p).total,mode:p.firstStageComplete?'nativePlanned':'compat',items:items.map(summarizeItem)};
   try{localStorage.setItem(CHECKPOINT_KEY,JSON.stringify(data));updateCheckpointHint();}
   catch(e){log('【警告】無法保存重啟進度：'+errorMessage(e));}
 }
@@ -1024,7 +1064,7 @@ function applyRecoveryToGroup(plan,newItems,batchStart){
     const a=newItems[i],b=saved[i];
     a.budgetCharge=b.budgetCharge?{...b.budgetCharge}:null;
     if(b.state!=='sent'){
-      a.mailRecipe=b.mailRecipe||null;a.contentHash=b.contentHash||'';a.transport=b.transport||'';a.jsonAttempted=!!b.jsonAttempted;
+      a.mailRecipe=b.mailRecipe||null;a.contentHash=b.contentHash||'';a.transport=b.transport||'';a.jsonAttempted=!!b.jsonAttempted;a.mediaAttempted=!!b.mediaAttempted;
       a.upload=b.upload&&validUploadURL(b.upload.url)?{...b.upload}:null;
     }
     if(b.state==='sent'){
@@ -2777,6 +2817,12 @@ async function preparePrecutGroup(plan){
   }
 }
 async function prepareNextLargeGroup(plan){
+  const previous=plan.preparingGroupIndex;
+  plan.preparingGroupIndex=plan.groupIndex+1;renderWorkContext();
+  try{return await prepareNextLargeGroupWork(plan);}
+  finally{plan.preparingGroupIndex=previous||0;renderWorkContext();}
+}
+async function prepareNextLargeGroupWork(plan){
   clockStage('第二階段：附件分割');
   if(plan.firstStageComplete)return await preparePrecutGroup(plan);
   if(plan.pendingEnd!==null)throw Error('上一批仍待寄送，禁止提前分割下一個中間影片');
@@ -3059,7 +3105,7 @@ async function blobToBase64Url(blob,guarded=false){
 // Gmail resumable transport. No mailbox-read scope and no blind POST retry.
 // Protocol: https://developers.google.com/workspace/gmail/api/guides/uploads
 const GMAIL_CHUNK_BYTES=4*MB, GMAIL_RECOVERY_LIMIT=3;
-let gmailJsonFallback='',gmailInitGate=Promise.resolve();
+let gmailJsonFallback='',gmailInitGate=Promise.resolve(),compatibleSendGate=Promise.resolve(),gmailMediaUnavailable=false;
 function deliveryError(message,delivery='failed'){
   const e=new Error(message);e.delivery=delivery;return e;
 }
@@ -3161,6 +3207,45 @@ function freezeMailRecipe(item,index){
     filename:item.name.replace(/[\r\n"\\]/g,'_'),type:item.blob?.type||'application/octet-stream'};
   saveCheckpoint();
 }
+// Single-request fallback avoids a second base64 copy of the complete MIME message.
+// Never change transport or repeat a POST after an ambiguous body upload.
+async function sendCompatible(item,mime){
+  const previous=compatibleSendGate;let release;
+  compatibleSendGate=new Promise(resolve=>{release=resolve;});
+  await previous;
+  try{
+    assertSendReady();
+    if(item.jsonAttempted||item.mediaAttempted)throw deliveryError('前次上傳結果不明，請先人工確認','uncertain');
+    if(gmailMediaUnavailable){item.transport='json';return await sendJSONCompatible(item,mime);}
+    item.transport='media';return await sendMediaCompatible(item,mime);
+  }catch(e){
+    // Stop queued fallback uploads before releasing the gate on an uncertain result.
+    stopRequested=true;
+    throw e;
+  }finally{release();}
+}
+async function sendMediaCompatible(item,mime){
+  assertSendReady();
+  item.mediaAttempted=true;saveCheckpoint();
+  let response;
+  log(`【簡易上傳】${item.name}：直接傳送 ${(mime.size/MB).toFixed(2)}MiB 郵件；單封依序，不建立第二份完整編碼`);
+  try{
+    response=await gmailRequest('簡易上傳','https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media',{
+      method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'message/rfc822'},body:mime
+    },180000);
+  }catch(e){throw deliveryError(e.message+'；此封結果不明，請核對已寄件匣','uncertain');}
+  const result=completedUpload(response);
+  if(result)return result;
+  if(response.ok||response.status>=500||response.status===408||response.status===429)
+    throw deliveryError('簡易上傳未取得可確認的成功結果，請核對已寄件匣','uncertain');
+  item.mediaAttempted=false;saveCheckpoint();
+  if([400,404,415].includes(response.status)){
+    gmailMediaUnavailable=true;adaptiveSendConcurrency=1;item.transport='json';saveCheckpoint();
+    log('【相容模式】伺服器明確拒絕簡易上傳，尚未成功寄出；改用 JSON 單封依序寄送');
+    return await sendJSONCompatible(item,mime);
+  }
+  throw gmailHTTPError(response);
+}
 async function sendJSONCompatible(item,mime){
   assertSendReady();
   const raw=await packStep(item,'相容格式編碼',()=>blobToBase64Url(mime,true));
@@ -3196,22 +3281,22 @@ async function initiateUpload(item,mime){
 async function initiateUploadUnlocked(item,mime){
   let response;
   try{
-    response=await gmailRequest('建立續傳工作','https://www.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=resumable',{
+    response=await gmailRequest('建立續傳工作','https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=resumable',{
       method:'POST',headers:{Authorization:'Bearer '+token,'X-Upload-Content-Type':'message/rfc822','X-Upload-Content-Length':String(mime.size)}
     },30000);
   }catch(e){
     // The initiating POST contains no mail bytes; fallback cannot duplicate a sent email.
-    gmailJsonFallback='續傳工作無法建立';log('【相容模式】續傳初始化失敗（網路或瀏覽器限制，尚未確認原因）；未傳入郵件內容，改用 JSON，本分頁後續附件沿用相容模式');
+    gmailJsonFallback='續傳工作無法建立';adaptiveSendConcurrency=1;log('【相容模式】續傳初始化失敗（網路或瀏覽器限制，尚未確認原因）；未傳入郵件內容，改用單封簡易上傳，降低手機封裝與連線負擔');
     return null;
   }
   if(!response.ok){
     if(![400,404,415].includes(response.status))throw gmailHTTPError(response);
-    gmailJsonFallback='伺服器拒絕續傳模式';log('【相容模式】續傳尚未上傳內容；改用原本 JSON 寄送');return null;
+    gmailJsonFallback='伺服器拒絕續傳模式';adaptiveSendConcurrency=1;log('【相容模式】續傳尚未上傳內容；改用單封簡易上傳');return null;
   }
   const url=response.headers.get('Location');
   if(!validUploadURL(url)){
-    gmailJsonFallback='瀏覽器無法讀取續傳工作位置';
-    log('【相容模式】無法取得可用的續傳位置；尚未上傳郵件內容，改用原本 JSON 寄送');return null;
+    gmailJsonFallback='瀏覽器無法讀取續傳工作位置';adaptiveSendConcurrency=1;
+    log('【相容模式】無法取得可用的續傳位置；尚未上傳郵件內容，改用單封簡易上傳');return null;
   }
   item.upload={url,size:mime.size,offset:0,attempted:false,mayComplete:false};saveCheckpoint();
   return item.upload;
@@ -3225,7 +3310,7 @@ async function sendResumable(item,mime){
     if(checked.result)return checked.result;
     upload=item.upload;
   }else upload=await initiateUpload(item,mime);
-  if(!upload){item.transport='json';saveCheckpoint();return await sendJSONCompatible(item,mime);}
+  if(!upload){item.transport='media';saveCheckpoint();return await sendCompatible(item,mime);}
   let recoveries=0,stalls=0;
   while(upload.offset<mime.size){
     assertSendReady();
@@ -3269,7 +3354,7 @@ async function sendResumable(item,mime){
 }
 async function sendOne(item,index){
   if(sessionTestMode)throw deliveryError('測試模式安全阻擋：禁止呼叫 Gmail 寄送 API');
-  if(item.jsonAttempted)throw deliveryError('前次相容上傳結果不明，請先人工確認','uncertain');
+  if(item.jsonAttempted||item.mediaAttempted)throw deliveryError('前次上傳結果不明，請先人工確認','uncertain');
   assertSendReady();
   const started=performance.now();
   freezeMailRecipe(item,index);
@@ -3277,15 +3362,15 @@ async function sendOne(item,index){
   try{mime=await makeMimeMessage(item,index,{guarded:true});}catch(e){if(e.delivery==='paused'){preSendPauseReason=e.message;throw e;}throw deliveryError(e.message,uploadFailureState(item));}
   log(`【Gmail 封裝】${item.name}：${(mime.size/MB).toFixed(2)}MiB；${formatElapsed((performance.now()-started)/1000)}`);
   assertSendReady();
-  if(!item.upload&&(item.transport==='json'||gmailJsonFallback)){
-    item.transport='json';saveCheckpoint();return await sendJSONCompatible(item,mime);
+  if(!item.upload&&(item.transport==='json'||item.transport==='media'||gmailJsonFallback)){
+    saveCheckpoint();return await sendCompatible(item,mime);
   }
   item.transport='resumable';saveCheckpoint();return await sendResumable(item,mime);
 }
 function markItemSent(item,result){
   if(item.state==='sent')return;
   item.size=item.blob?.size||item.size||0;sentBytes+=item.size;item.blob=null;
-  item.state='sent';item.gmailId=result.id;item.error='';item.upload=null;item.jsonAttempted=false;
+  item.state='sent';item.gmailId=result.id;item.error='';item.upload=null;item.jsonAttempted=false;item.mediaAttempted=false;
   commitSendBudget(item);saveCheckpoint();
 }
 function unknownHint(){
@@ -3353,7 +3438,7 @@ async function sendQueue(failedOnly=false){
           const result=await sendOne(x,idx);
           markItemSent(x,result);
           stableSendCount++;
-          if(adaptiveSendConcurrency===1&&stableSendCount>=5){adaptiveSendConcurrency=2;stableSendCount=0;log('【智慧寄送】已連續成功 5 封；下一輪恢復雙封並行');}
+          if(!gmailJsonFallback&&!gmailMediaUnavailable&&adaptiveSendConcurrency===1&&stableSendCount>=5){adaptiveSendConcurrency=2;stableSendCount=0;log('【智慧寄送】已連續成功 5 封；下一輪恢復雙封並行');}
           log(`寄送成功：${x.name} / ${formatElapsed((performance.now()-startTime)/1000)} / Gmail 郵件編號：${x.gmailId}`);
           saveCheckpoint();
         }catch(e){
@@ -3500,7 +3585,7 @@ function confirmUnknown(asSent){
   const action=asSent?'已在 Gmail 已寄件匣確認寄出':'已確認 Gmail 沒有寄出，準備重試';
   if(!confirm(`你是否已檢查 Gmail 已寄件匣並確認 ${name} ${action}？`))return;
   if(asSent){markItemSent(x,{id:'人工確認已寄'});}
-  else{releaseSendBudget(x);x.state='failed';x.error='已人工確認未寄出';x.upload=null;x.jsonAttempted=false;}
+  else{releaseSendBudget(x);x.state='failed';x.error='已人工確認未寄出';x.upload=null;x.jsonAttempted=false;x.mediaAttempted=false;}
   stopRequested=false;saveCheckpoint();refresh();status(`${name}：${action}。`+(items.some(x=>x.state==='uncertain')?unknownHint():(sendBudget.paused?budgetHint():'按「開始寄送」繼續，已確認成功的附件會跳過。')));
 }
 $('confirmSent').onclick=()=>confirmUnknown(true);
@@ -3535,7 +3620,7 @@ $('resumeSaved').onclick=async()=>{
     items=prev.map(x=>({...x,blob:null,validated:true}));
     sentBytes=items.reduce((n,x)=>n+(x.size||0),0);
     batchPlan={file,position:cp.position,pendingEnd:null,duration:cp.duration,codec:null,done:false,groupIndex:0,
-      groupEstimate:0,testMode:false,firstStageComplete:false,groups:null,autoSending:false,batchStart:items.length,fileDigest:digest,
+      groupEstimate:cp.groupEstimate||Math.ceil(file.size/GROUP_TARGET),testMode:false,firstStageComplete:false,groups:null,autoSending:false,batchStart:items.length,fileDigest:digest,
       restoreBatch:oldPending?cp.items.slice(cp.batchStart):null,restoreExpectedEnd:oldPending?cp.pendingEnd:null};
     const planned=await prepareAllLargeNativeGroups(batchPlan);
     if((cp.mode==='nativePlanned')!==planned)throw Error('重新建立的分段模式和前次不符，禁止直接續寄');
@@ -3555,11 +3640,11 @@ $('resumeSaved').onclick=async()=>{
 };
 function buildExportLog(){
   return '大量發送小工具寄送紀錄\n版本：'+BUILD_TAG+'\n'+new Date().toLocaleString('zh-TW')+
-    `\n本輪容量：第 ${sendBudget.cycle} 輪；已傳送 ${sendBudget.used} 位元組；傳送中預留 ${sendBudget.reserved} 位元組；${sendBudget.paused?'已暫停，等待手動繼續':'未觸發容量暫停'}`+
+    `\n批次進度：${batchProgressText(batchPlan)||'未進入分批流程或已完成'}；時間戳警告累計 ${ffmpegTimestampWarnings.count} 筆\n本輪容量：第 ${sendBudget.cycle} 輪；已傳送 ${sendBudget.used} 位元組；傳送中預留 ${sendBudget.reserved} 位元組；${sendBudget.paused?'已暫停，等待手動繼續':'未觸發容量暫停'}`+
     '\n'+logs.join('\n')+'\n\n附件名稱\t傳送狀態\tGmail 郵件編號\t說明\n'+
     items.map(x=>`${x.name}\t${itemStateText(x)}\t${x.gmailId||''}\t${displayErrorText(x.error)}`).join('\n');
 }
-$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildExportLog()],{type:'text/plain;charset=utf-8'}));a.download='gmail-v10.19-寄送紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildExportLog()],{type:'text/plain;charset=utf-8'}));a.download='gmail-v10.20-寄送紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 // 常用收件人只改變輸入欄位，寄送與安全續傳仍沿用原有收件人檢查。
 const RECIPIENT_BOOK_KEY='bulk_sender_recipient_book_v1';
 const LEGACY_RECIPIENT_KEY='v44_recipient';
@@ -3714,4 +3799,3 @@ window.addEventListener('load',()=>{
   loadFFmpeg().catch(error=>{log('自動檢查失敗，可按「檢查 FFmpeg 核心」重試：'+errorMessage(error));});
 },{once:true});
 </script></body></html>
-
