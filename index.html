@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大量發送小工具 v10.24</title>
+<title>大量發送小工具 v10.25</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#eaf0ff;background:#0b1220;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:16px}main{max-width:850px;margin:auto}h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.1rem;margin:0 0 16px}h3{font-size:1rem;margin:8px 0}.muted,small{color:#b2c0d8;font-size:.88rem;line-height:1.6}.panel{background:#17243a;border:1px solid #344862;border-radius:15px;padding:18px;margin:14px 0}label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;min-width:0;padding:12px;background:#0d192d;color:#fff;border:1px solid #536683;border-radius:9px;font:inherit;font-size:16px}input[type=file]{padding:10px}input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:#64b6ff}button{border:0;border-radius:9px;min-height:46px;padding:12px 14px;font:inherit;font-weight:650;background:#64b6ff;color:#071426;cursor:pointer;overflow-wrap:anywhere}button.secondary{background:#344963;color:#fff}button.warn{background:#ffce74;color:#271a00}button.danger{background:#442d38;color:#ffcbce;border:1px solid #795261}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #91ceff;outline-offset:3px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.main-actions{margin-top:0}.checkline,.testMode{display:flex;align-items:center;gap:10px;font-size:.92rem;line-height:1.6;font-weight:500}.testMode span{flex:1}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 6px}.stat{background:#0d192d;border-radius:10px;padding:13px;overflow-wrap:anywhere;font-size:.85rem;color:#b2c0d8}.stat b{display:block;font-size:1.25rem;margin-top:5px;color:#fff}progress{width:100%;height:14px;accent-color:#64b6ff}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:12px;background:#091426;padding:12px;border-radius:9px}.notice{color:#ffdc95;line-height:1.6;overflow-wrap:anywhere}.state-card{background:#0d192d;border-radius:12px;padding:14px;margin:14px 0}.state-card>div+div{margin-top:9px}#status{color:#edf4ff;font-weight:600}#elapsedPanel{font-size:.85rem}#budgetInfo{font-size:.9rem}.fold{border-top:1px solid #344862;margin-top:16px;padding-top:14px}.fold>summary{cursor:pointer;min-height:36px;font-weight:600;color:#d5e5ff;line-height:1.6;overflow-wrap:anywhere}.fold[open]>summary{margin-bottom:12px}.testHint{line-height:1.7;font-size:.88rem;color:#b2c0d8;margin:8px 0}#queueInfo{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}#recipientHint{min-height:1.5em;margin-top:8px}#contactEditorTitle{margin-top:8px}.badge{display:inline-block;padding:6px 10px;border-radius:8px;background:#493f25;color:#ffdf91;font-weight:650;margin-bottom:12px;font-size:.9rem}[hidden]{display:none!important}#resumeBudget,#resumeSaved{width:100%;margin-top:10px}.recover-box{border:1px solid #795f38;background:#29261f;border-radius:10px;padding:12px;margin-top:14px}.footer-note{margin:18px 0;text-align:center}.footer-note .fold{text-align:left}.single-action{width:100%;margin:12px 0}.version{color:#a8b9d3;font-size:.85rem;font-weight:400;white-space:nowrap}.header-note{margin:5px 0 18px}@media(min-width:700px){body{padding:24px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.main-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.contact-fields{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}}@media(max-width:380px){body{padding:10px}.panel{padding:14px}button{padding:11px 8px;font-size:.92rem}}
 
@@ -50,7 +50,7 @@
 </style>
 </head>
 <body><main>
-<h1>📨 大量發送小工具 <span class="version">v10.24</span></h1>
+<h1>📨 大量發送小工具 <span class="version">v10.25</span></h1>
 <p class="muted header-note">選擇收件人與影片，即可分割寄送。</p>
 <section class="panel" aria-labelledby="mailTitle">
 <h2 id="mailTitle">① 寄送設定</h2>
@@ -73,8 +73,8 @@
 <small>從上方選單選取後可修改或刪除。名單儲存在這台裝置的此瀏覽器。</small>
 </details>
 <label for="subject">主旨</label><input id="subject" value="影片附件">
-<label for="mailboxUsedMb">本輪開始前，公司信箱已用容量（MB）</label><input id="mailboxUsedMb" type="number" min="0" max="1800" step="0.1" value="0" required>
-<small>請依公司信箱顯示填寫；程式無法讀取公司信箱。每輪郵件額度為 1,800MB 減去已用容量，另保留約 200MB。下一輪前請先清出信箱空間。</small>
+<label for="mailboxUsedMb">公司信箱已用容量估計（MB）</label><input id="mailboxUsedMb" type="number" min="0" max="2000" step="0.1" value="0" required>
+<small>依此收件人的寄送與待確認容量保守更新並記住；不是公司信箱即時查詢。每輪開始前請依實際用量校正，額度為 1,800MB 減去已用容量，另保留約 200MB；清出空間後再修正數字並手動繼續。</small>
 </section>
 <section class="panel" aria-labelledby="videoTitle">
 <h2 id="videoTitle">② 選擇影片</h2>
@@ -143,7 +143,7 @@
 <button class="secondary single-action" id="export" type="button">匯出寄送紀錄</button>
 </section>
 <div class="footer-note"><details class="fold"><summary>版本與使用說明</summary>
-<div id="buildInfo" class="muted" aria-live="polite">版本：v10.24｜正在啟動；若此訊息一直不變，表示程式尚未成功啟動。</div>
+<div id="buildInfo" class="muted" aria-live="polite">版本：v10.25｜正在啟動；若此訊息一直不變，表示程式尚未成功啟動。</div>
 <p class="muted">每輪依郵件編碼後容量計算，上限 1.8GB 減去公司信箱既有用量；達額度前暫停，清出信箱空間後手動繼續。此數字不是公司信箱即時剩餘容量。</p>
 <p class="muted">正式模式：不超過 2GB 的 MP4／MOV 直接切成 19MiB 以下附件；超過 2GB 才先規劃大段，再逐批切小、寄送與清理。任何影片都受本輪郵件額度保護，尚未寄出的部分會保留。</p>
 </details></div>
@@ -152,7 +152,7 @@
 'use strict';
 const $=id=>document.getElementById(id),MB=1024*1024,MAX=19*MB,MIN_VIDEO_BYTES=8192,BATCH_THRESHOLD=2000000000,GMAIL_SCOPE='https://www.googleapis.com/auth/gmail.send';
 const GOOGLE_CLIENT_ID='612458875877-1ollgc131numte9m68512cotu26b2qri.apps.googleusercontent.com';
-const BUILD_TAG='2026-12-03-v10.24-2gb-mime-budget.1';
+const BUILD_TAG='2026-12-03-v10.25-mailbox-ledger-core-reuse.1';
 $('buildInfo').textContent='載入版本：'+BUILD_TAG;
 const AUTH_REFRESH_AFTER_MS=50*60*1000;
 // Native MP4 sample-table remux: no FFmpeg, no codec changes, bounded file ranges.
@@ -565,14 +565,98 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const SEND_WINDOW_BYTES=1800000000;
 const MAIL_BUDGET_BASIS='mime-v1';
 let sendBudget={cycle:1,used:0,reserved:0,paused:false,basis:MAIL_BUDGET_BASIS,limit:SEND_WINDOW_BYTES,mailboxUsedBytes:0};
+const MAILBOX_USAGE_PREFIX='bulk_sender_mailbox_usage_v1:';
+let mailboxStorageWarned=false;
+function quotaRecipientKey(){
+  const field=$('recipient'),key=String(field.value||'').trim().toLowerCase();
+  return key.includes('@')&&!/[\r\n]/.test(key)&&field.checkValidity?.()!==false?key:'';
+}
+function rememberedMailboxUsage(recipient){
+  if(!recipient)return null;
+  try{
+    const value=JSON.parse(localStorage.getItem(MAILBOX_USAGE_PREFIX+encodeURIComponent(recipient))||'null');
+    return value?.version===1&&Number.isSafeInteger(value.bytes)&&value.bytes>=0&&value.bytes<=20000000000?value.bytes:null;
+  }catch(_){return null;}
+}
+function storeMailboxUsage(recipient,bytes){
+  if(!recipient||sessionTestMode||!Number.isSafeInteger(bytes)||bytes<0)return;
+  try{localStorage.setItem(MAILBOX_USAGE_PREFIX+encodeURIComponent(recipient),JSON.stringify({version:1,bytes,updatedAt:Date.now()}));}
+  catch(e){if(!mailboxStorageWarned){mailboxStorageWarned=true;log('信箱用量估計無法保存在瀏覽器；重新開頁前請記下目前數字：'+errorMessage(e));}}
+}
+function setMailboxUsageField(bytes){$('mailboxUsedMb').value=String(Math.ceil(bytes/100000)/10);}
+function noteMailboxBudget(){
+  if(sessionTestMode)return;
+  const recipient=sendBudget.recipient;
+  if(!recipient)return;
+  const bytes=sendBudget.mailboxUsedBytes+sendBudget.used+sendBudget.reserved;
+  storeMailboxUsage(recipient,bytes);
+  if(quotaRecipientKey()===recipient)setMailboxUsageField(bytes);
+}
+function adoptRestoredMailboxBudget(checkpoint){
+  if(!sendBudget.recipient){
+    const recipients=[...new Set(checkpoint.items.filter(x=>x.budgetCharge?.cycle===sendBudget.cycle)
+      .map(x=>x.mailRecipe?.recipient?.trim().toLowerCase()).filter(Boolean))];
+    sendBudget.recipient=recipients.length===1?recipients[0]:quotaRecipientKey();
+  }
+  noteMailboxBudget();
+}
+function ensureBudgetRecipient(){
+  const recipient=quotaRecipientKey();
+  if(!recipient)throw Error('請先輸入正確收件信箱');
+  if(sendBudget.recipient===recipient){
+    if(sendBudget.used===0&&sendBudget.reserved===0){sendBudget=newSendBudget(sendBudget.cycle);noteMailboxBudget();}
+    else if($('mailboxUsedMb').value!==String(Math.ceil((sendBudget.mailboxUsedBytes+sendBudget.used+sendBudget.reserved)/100000)/10)){
+      pauseForBudget();throw Error('信箱用量已變更；請按「繼續寄送（下一輪）」套用新額度');
+    }
+    return;
+  }
+  if(!sendBudget.recipient&&(sendBudget.used>0||sendBudget.reserved>0)){
+    sendBudget.recipient=recipient;noteMailboxBudget();saveCheckpoint();return;
+  }
+  if(sendBudget.reserved>0)throw Error('仍有待確認的郵件容量，請先處理原收件人的寄送結果');
+  const remembered=rememberedMailboxUsage(recipient);
+  if(remembered!==null)setMailboxUsageField(remembered);
+  const cycle=sendBudget.recipient?sendBudget.cycle+1:sendBudget.cycle;
+  sendBudget=newSendBudget(cycle);noteMailboxBudget();saveCheckpoint();renderSendBudget();
+}
+function initializeMailboxUsage(){
+  let selected=quotaRecipientKey();
+  const select=()=>{
+    const next=quotaRecipientKey();
+    if(next===selected)return;
+    const remembered=rememberedMailboxUsage(next);
+    if(remembered!==null)setMailboxUsageField(remembered);
+    else if(selected)$('mailboxUsedMb').value='';
+    selected=next;renderSendBudget();
+  };
+  const initial=rememberedMailboxUsage(selected);if(initial!==null)setMailboxUsageField(initial);
+  for(const id of ['recipient','recipientSelect'])$(id).addEventListener('change',select);
+  $('mailboxUsedMb').addEventListener('input',()=>{if(!running&&!batchRunning)renderSendBudget();});
+  $('mailboxUsedMb').addEventListener('change',()=>{
+    if(running||batchRunning)return;
+    if(sendBudget.reserved>0){noteMailboxBudget();status('尚有待確認郵件；先核對結果，再修正信箱用量');return;}
+    if(prepared&&items.some(x=>x.state!=='sent')&&sendBudget.used>0){
+      sendBudget.paused=true;saveCheckpoint();status('信箱用量已修正；請按「繼續寄送（下一輪）」套用新額度');
+      renderSendBudget();updateRecipientControls();
+    }
+    const field=$('mailboxUsedMb'),value=Number(field.value);
+    if(!field.value.trim()||!field.checkValidity()||!Number.isFinite(value)||value<0)return;
+    storeMailboxUsage(quotaRecipientKey(),Math.ceil(value*1e6));
+    if(prepared&&items.some(x=>x.state!=='sent')){
+      if(sendBudget.used>0){sendBudget.paused=true;saveCheckpoint();status('信箱用量已修正；請按「繼續寄送（下一輪）」套用新額度');}
+      else{try{sendBudget=newSendBudget(sendBudget.cycle);saveCheckpoint();}catch(e){status(errorMessage(e));}}
+    }
+    renderSendBudget();updateRecipientControls();
+  });
+}
 function newSendBudget(cycle=1){
   const field=$('mailboxUsedMb'),value=Number(field.value);
   if(!field.checkValidity()||!field.value.trim()||!Number.isFinite(value)||value<0||value>=1800)
     throw Error('請填寫公司信箱已用容量；必須小於 1,800MB，額度不足時請先清出空間');
   const mailboxUsedBytes=Math.ceil(value*1000000);
-  return {cycle,used:0,reserved:0,paused:false,basis:MAIL_BUDGET_BASIS,limit:SEND_WINDOW_BYTES-mailboxUsedBytes,mailboxUsedBytes};
+  return {cycle,used:0,reserved:0,paused:false,basis:MAIL_BUDGET_BASIS,limit:SEND_WINDOW_BYTES-mailboxUsedBytes,mailboxUsedBytes,recipient:quotaRecipientKey()};
 }
-function resetSendBudget(){sendBudget=newSendBudget();}
+function resetSendBudget(){sendBudget=newSendBudget();noteMailboxBudget();renderSendBudget();}
 function budgetSize(item){
   if(Number.isSafeInteger(item.mailBytes)&&item.mailBytes>0)return item.mailBytes;
   return estimateMimeBytes(item,items.indexOf(item)>=0?items.indexOf(item):0);
@@ -594,12 +678,14 @@ function reserveSendBudget(item){
   if(sendBudget.paused||sendBudget.used+sendBudget.reserved+size>sendBudget.limit){pauseForBudget();return false;}
   item.mailBytes=size;item.budgetCharge={cycle:sendBudget.cycle,size,state:'reserved'};
   sendBudget.reserved+=size;
+  noteMailboxBudget();
   return true;
 }
 function releaseSendBudget(item){
   const charge=item.budgetCharge;
   if(charge?.cycle===sendBudget.cycle&&charge.state==='reserved'){
     sendBudget.reserved-=charge.size;item.budgetCharge=null;
+    noteMailboxBudget();
   }
 }
 function confirmMailBudgetSize(item,actualBytes){
@@ -611,7 +697,7 @@ function confirmMailBudgetSize(item,actualBytes){
   if(sendBudget.used+sendBudget.reserved+delta>sendBudget.limit){
     pauseForBudget();throw deliveryError('這封郵件編碼後會超過本輪容量；已保留附件，尚未上傳','paused');
   }
-  sendBudget.reserved+=delta;charge.size=actualBytes;item.mailBytes=actualBytes;saveCheckpoint();
+  sendBudget.reserved+=delta;charge.size=actualBytes;item.mailBytes=actualBytes;noteMailboxBudget();saveCheckpoint();
 }
 function commitSendBudget(item){
   if(sessionTestMode)return;
@@ -620,12 +706,15 @@ function commitSendBudget(item){
   const size=budgetSize(item);
   releaseSendBudget(item);
   item.mailBytes=size;item.budgetCharge={cycle:sendBudget.cycle,size,state:'counted'};sendBudget.used+=size;
+  noteMailboxBudget();
   if(sendBudget.used+sendBudget.reserved>=sendBudget.limit)pauseForBudget();
 }
 function renderSendBudget(){
   const test=$('dryRun').checked||sessionTestMode;
   const complete=!batchPlan&&prepared&&items.length>0&&items.every(x=>x.state==='sent');
-  uiText('budgetValue',test?'不計入容量':`${(sendBudget.used/1e9).toFixed(3)} / ${(sendBudget.limit/1e9).toFixed(3)} GB`);
+  const field=$('mailboxUsedMb'),draft=!prepared&&!batchPlan&&!running&&!batchRunning;
+  const projected=draft&&field.value.trim()&&field.checkValidity()?Math.max(0,SEND_WINDOW_BYTES-Math.ceil(Number(field.value)*1e6)):sendBudget.limit;
+  uiText('budgetValue',test?'不計入容量':`${(draft?0:sendBudget.used/1e9).toFixed(3)} / ${(projected/1e9).toFixed(3)} GB`);
   uiText('budgetState',test?'測試模式，不會寄信':complete?'本次附件已全部確認寄出':sendBudget.paused?'郵件額度暫停；請先清出公司信箱空間':
     `第 ${sendBudget.cycle} 輪・含郵件編碼${sendBudget.reserved?`・待確認 ${(sendBudget.reserved/1e6).toFixed(2)}MB`:''}・非公司信箱即時用量`);
   $('resumeBudget').style.display=!test&&sendBudget.paused&&!complete?'inline-block':'none';
@@ -677,7 +766,7 @@ function restoreSendBudget(checkpoint){
     }
     if(used!==saved.used||reserved!==saved.reserved)throw Error('已存郵件容量總數不符，禁止自動續寄');
     sendBudget={...saved,paused:saved.paused||used+reserved>=saved.limit};
-    $('mailboxUsedMb').value=String(saved.mailboxUsedBytes/1e6);return;
+    $('mailboxUsedMb').value=String(saved.mailboxUsedBytes/1e6);adoptRestoredMailboxBudget(checkpoint);return;
   }
   if(saved?.basis)throw Error('不支援的郵件容量計數格式，禁止自動續寄');
   restoreLegacyAttachmentBudget(checkpoint);
@@ -693,6 +782,7 @@ function restoreSendBudget(checkpoint){
   }
   updated.paused=legacy.paused||updated.used+updated.reserved>=updated.limit;
   sendBudget=updated;
+  adoptRestoredMailboxBudget(checkpoint);
   log('【舊進度容量升級】保留已寄與待核對狀態，已重新計入郵件編碼；不會把舊附件容量當成郵件容量');
 }
 async function resumeBudgetWindow(){
@@ -703,7 +793,7 @@ async function resumeBudgetWindow(){
   if(!batchPlan&&items.every(x=>x.state==='sent')){status('本任務已全部寄送完成');return;}
   if(!authReady()){status('請先連結 Gmail，再按「繼續寄送（下一輪）」；容量與進度會保留');return;}
   if(!$('recipient').checkValidity()||!$('recipient').value.trim()){status('請輸入正確收件信箱');return;}
-  try{sendBudget=newSendBudget(sendBudget.cycle+1)}catch(e){status(errorMessage(e));return;}
+  try{sendBudget=newSendBudget(sendBudget.cycle+1);noteMailboxBudget()}catch(e){status(errorMessage(e));return;}
   stopRequested=false;
   saveCheckpoint();refresh();status(`已手動開始第 ${sendBudget.cycle} 輪；郵件額度 ${(sendBudget.limit/1e6).toFixed(1)}MB，含附件編碼並扣除信箱既有容量`);
   await sendBatchQueue();
@@ -2760,18 +2850,22 @@ async function createIntermediate(plan) {
     throw e;
   }finally{engine.off('log',onLog)}
 }
-async function releaseIntermediate(group){
+async function releaseIntermediate(group,{keepEngine=false}={}){
   if(!group)return;
   const {engine,dir,inputDir,source,mounted,written,path}=group;
   if(ffmpeg?.engine!==engine)return;
+  let cleaned=true;
   try{
-    try{await engine.deleteFile(path)}catch(e){log('中間影片刪除警告：'+errorMessage(e))}
-    try{for(const entry of await engine.listDir(dir))if(!entry.isDir&&entry.name.startsWith('intermediate_'))await engine.deleteFile(dir+'/'+entry.name)}catch(_){}
+    try{await engine.deleteFile(path)}catch(e){cleaned=false;log('中間影片刪除警告：'+errorMessage(e))}
+    try{for(const entry of await engine.listDir(dir))if(!entry.isDir&&entry.name.startsWith('intermediate_'))await engine.deleteFile(dir+'/'+entry.name)}catch(_){cleaned=false;}
     if(mounted)await engine.unmount(inputDir);
     if(written)await engine.deleteFile(source);
     await engine.deleteDir(inputDir);await engine.deleteDir(dir);
-  }catch(e){log('中間影片清理異常：'+errorMessage(e))}
-  finally{resetFFmpeg(group.direct?'小附件已保存，釋放目前切割核心':'已釋放第 '+group.name+' 份中間影片，避免手機記憶體累積')}
+  }catch(e){cleaned=false;log('中間影片清理異常：'+errorMessage(e))}
+  finally{
+    if(keepEngine&&cleaned&&!stopRequested&&ffmpeg?.engine===engine)log('小附件暫存已清理，沿用切割核心處理下一段');
+    else if(ffmpeg?.engine===engine)resetFFmpeg(group.direct?'小附件已保存，釋放目前切割核心':'已釋放第 '+group.name+' 份中間影片，避免手機記憶體累積');
+  }
 }
 // V10: first stage creates ONLY a verifiable keyframe/byte-range plan.
 // No large intermediate Blob objects are retained while planning all groups.
@@ -3075,10 +3169,10 @@ async function splitDirectAttachments(file){
   }
   const direct={file,position:0,pendingEnd:null,duration:index?.duration||0,codec:null,groupIndex:0,
     directAttachments:true,testMode:false,sourceContainer:container,keyIndexAttempted:!!container,nativeUnsupported:!!container};
-  const parts=[];let videoSamples=0,audioSamples=0;
+  const parts=[];let videoSamples=0,audioSamples=0,lastEngine=null;
   try{
     while(!direct.duration||direct.position<direct.duration-0.00001){
-      checkStop();let group=null,blob,end;
+      checkStop();let group=null,blob,end,completed=false;
       try{
         if(index){
           const span=Math.max(0.2,16*MB/(file.size/index.duration)*0.90);
@@ -3087,7 +3181,7 @@ async function splitDirectAttachments(file){
           await validateDirectBlob(blob,'mp4');
           videoSamples+=cut.videoSamples;audioSamples+=cut.audioSamples;
         }else{
-          group=await createIntermediate(direct);end=group.end;
+          group=await createIntermediate(direct);lastEngine=group.engine;end=group.end;
           const data=await group.engine.readFile(group.path);
           if(data.byteLength!==group.size)throw Error('直接切割的小附件讀取不完整');
           blob=new Blob([data],{type:'video/mp4'});
@@ -3098,9 +3192,11 @@ async function splitDirectAttachments(file){
         const retained=await retainDirectAttachment(blob);
         parts.push({name:'part_'+(parts.length+1)+'.mp4',blob:retained,size:retained.size,state:'ready',validated:true});
         checkStop();
-        direct.position=end;direct.groupIndex++;
+        direct.position=end;direct.groupIndex++;completed=true;
         status(`直接分割小附件：已完成 ${parts.length} 段，${direct.position.toFixed(1)} / ${direct.duration.toFixed(1)} 秒；尚未寄信`);
-      }finally{if(group)await releaseIntermediate(group);}
+      }finally{
+        if(group)await releaseIntermediate(group,{keepEngine:completed&&direct.position<direct.duration-0.1&&direct.groupIndex%(IS_ANDROID?3:6)!==0});
+      }
     }
     if(index){
       const expectedAudio=index.audio?index.audio.samples.filter(x=>x.dts/index.audio.scale<Math.min(index.audio.duration/index.audio.scale,index.duration+0.25)-1e-8).length:0;
@@ -3112,6 +3208,7 @@ async function splitDirectAttachments(file){
     log(`【直接分割完成】共 ${parts.length} 個 <19MiB 附件；未建立數百 MB 大段；尚未寄信`);
     return parts;
   }catch(e){for(const part of parts)await releaseStoredAttachment(part.blob);throw e;}
+  finally{if(lastEngine&&ffmpeg?.engine===lastEngine)resetFFmpeg('直接分割結束，釋放切割核心');}
 }
 async function prepareDirectQueue(plan){
   if(plan.pendingEnd!==null)throw Error('小附件已準備好，請按開始寄送');
@@ -3126,7 +3223,9 @@ async function prepareDirectQueue(plan){
   const newItems=parts.map((p,i)=>({...p,name:String(start+i+1).padStart(4,'0')+'.mp4'}));
   applyRecoveryToGroup(plan,newItems,start);
   plan.duration=duration;plan.pendingEnd=duration;plan.groupIndex=1;plan.batchStart=start;
-  items.push(...newItems);prepared=true;refresh();saveCheckpoint();
+  items.push(...newItems);prepared=true;
+  clockStage('等待寄送');setWorkProgress('附件準備完成',`已準備 ${newItems.length} 個附件，等待寄送`);
+  refresh();saveCheckpoint();
   status(`直接分割完成：${newItems.length} 個小附件，請按「開始寄送」；郵件額度不足時會自動暫停並保留剩餘附件`);
   }catch(e){for(const part of parts)await releaseStoredAttachment(part.blob);throw e;}
 }
@@ -3680,6 +3779,7 @@ async function sendQueue(failedOnly=false){
     if(!token)throw Error('請先連結 Gmail');
     if(!authReady())throw Error('Gmail 授權即將到期或已失效，請先按「連結 Gmail」重新授權；目前的分割結果會保留，沒有重寄');
     if(!$('recipient').checkValidity()||!$('recipient').value.trim())throw Error('請輸入正確收件信箱');
+    ensureBudgetRecipient();
     const targets=items.filter(x=>failedOnly?x.state==='failed':x.state==='ready'||x.state==='failed');
     if(!targets.length)throw Error('沒有可寄送附件');
     const concurrency=adaptiveSendConcurrency;
@@ -3928,7 +4028,7 @@ function buildExportLog(){
     '\n'+logs.join('\n')+'\n\n附件名稱\t傳送狀態\tGmail 郵件編號\t說明\n'+
     items.map(x=>`${x.name}\t${itemStateText(x)}\t${x.gmailId||''}\t${displayErrorText(x.error)}`).join('\n');
 }
-$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildExportLog()],{type:'text/plain;charset=utf-8'}));a.download='gmail-v10.24-寄送紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildExportLog()],{type:'text/plain;charset=utf-8'}));a.download='gmail-v10.25-寄送紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 // 常用收件人只改變輸入欄位，寄送與安全續傳仍沿用原有收件人檢查。
 const RECIPIENT_BOOK_KEY='bulk_sender_recipient_book_v1';
 const LEGACY_RECIPIENT_KEY='v44_recipient';
@@ -3986,6 +4086,7 @@ function resetContactEditor(contact=null){
 function updateRecipientControls(){
   const busy=running||batchRunning;
   for(const id of ['recipient','subject','mailboxUsedMb','login','logout','recipientSelect','rememberRecipient','contactName','contactEmail','saveContact','useCurrentContact','newContact'])$(id).disabled=busy;
+  $('mailboxUsedMb').disabled=busy||sendBudget.reserved>0;
   $('deleteContact').disabled=busy||!editingContactEmail;
 }
 function initializeRecipients(){
@@ -4074,7 +4175,7 @@ function initializeRecipients(){
   });
 }
 
-initializeRecipients();refresh();
+initializeRecipients();initializeMailboxUsage();refresh();
 // 網頁啟動後預先載入核心；與手動檢查共用 loadFFmpeg() 的單一載入 Promise。
 window.addEventListener('load',()=>{
   log(`程式版本：${BUILD_TAG}；先規劃後逐批製作／寄送／清理；大於 2GB 不預設複製整片；Gmail 標準寄送／保留舊續傳結果核對；最多雙封並行；每輪按郵件編碼後容量計算1.8GB並扣除信箱已用容量，額度不足等待手動繼續；測試模式絕不寄信`);
